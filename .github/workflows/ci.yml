@@ -126,7 +126,8 @@ jobs:
       - name: Set lowercase Docker image name
         id: image
         run: |
-          IMAGE="ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+          REPO=$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]' | sed 's/[-_.]*$//')
+          IMAGE="ghcr.io/$REPO"
           echo "name=$IMAGE" >> "$GITHUB_OUTPUT"
 
       - name: Build and push Docker image
