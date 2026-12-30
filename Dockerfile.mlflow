@@ -10,4 +10,4 @@ COPY mlflow.db /data/mlflow.db
 
 ENV MLFLOW_TRACKING_URI=sqlite:////data/mlflow.db
 
-CMD ["sh", "-c", "mlflow server --backend-store-uri sqlite:////data/mlflow.db --host 0.0.0.0 --port ${PORT:-5000} --workers 1 --allowed-hosts '*' --no-serve-artifacts"]
+CMD ["sh", "-c", "mlflow server --backend-store-uri sqlite:////data/mlflow.db --host 0.0.0.0 --port ${PORT:-5000} --workers 1 --no-serve-artifacts"]
