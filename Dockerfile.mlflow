@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir mlflow==3.19.0
+
+RUN mkdir -p /data
+
+COPY mlflow.db /data/mlflow.db
+
+ENV MLFLOW_TRACKING_URI=sqlite:////data/mlflow.db
+
+CMD ["sh", "-c", "mlflow server --backend-store-uri sqlite:////data/mlflow.db --host 0.0.0.0 --port ${PORT:-5000} --allowed-hosts '*' --no-serve-artifacts"]
